@@ -155,22 +155,51 @@ test('a translation needs both a title and a description', function () {
     expect(Post::count())->toBe(0);
 });
 
-test('uploaded thumbnails are stored as webp no wider than 1200px', function (string $filename, int $width) {
+test('uploaded thumbnails are converted to webp, cropped to 4:3, no wider than 1200px', function (string $filename, int $width, int $height) {
     $this->actingAs(User::factory()->create())
         ->post(route('admin.posts.store'), [
             'title' => 'Titulli',
             'body' => 'Teksti',
-            'thumbnail' => UploadedFile::fake()->image($filename, $width, 600),
+            'thumbnail' => UploadedFile::fake()->image($filename, $width, $height),
         ])
         ->assertSessionHasNoErrors();
 
     $path = Post::sole()->thumbnail_path;
-    [$storedWidth, , $type] = getimagesizefromstring(Storage::disk('public')->get($path));
+    [$storedWidth, $storedHeight, $type] = getimagesizefromstring(Storage::disk('public')->get($path));
 
     expect($path)->toEndWith('.webp')
         ->and($type)->toBe(IMAGETYPE_WEBP)
-        ->and($storedWidth)->toBe(min($width, 1200));
+        ->and($storedWidth)->toBeLessThanOrEqual(1200)
+        ->and(round($storedWidth / $storedHeight, 2))->toBe(round(4 / 3, 2));
 })->with([
-    'wide jpg is scaled down' => ['cover.jpg', 3000],
-    'small png keeps its size' => ['cover.png', 800],
+    'wide image is cropped to 4:3' => ['cover.jpg', 3000, 600],
+    'wide image is cropped and then scaled down to 1200px' => ['cover.jpg', 3600, 1200],
+    'tall image is cropped' => ['cover.png', 600, 1200],
+    'already 4:3 image keeps its size' => ['cover.jpg', 800, 600],
 ]);
+
+test('highlighting a new post takes the highlight over from the previous one', function () {
+    $previous = Post::factory()->highlighted()->create();
+
+    $this->actingAs(User::factory()->create())
+        ->post(route('admin.posts.store'), [
+            'title' => 'Rezidenca',
+            'body' => 'Teksti',
+            'thumbnail' => UploadedFile::fake()->image('cover.jpg'),
+            'is_highlighted' => '1',
+        ])
+        ->assertSessionHasNoErrors();
+
+    expect(Post::where('is_highlighted', true)->pluck('title')->all())->toBe(['Rezidenca'])
+        ->and($previous->refresh()->is_highlighted)->toBeFalse();
+});
+
+test('saving a post with the highlight unchecked removes it', function () {
+    $post = Post::factory()->highlighted()->create();
+
+    $this->actingAs(User::factory()->create())
+        ->put(route('admin.posts.update', $post), ['title' => $post->title, 'body' => $post->body])
+        ->assertSessionHasNoErrors();
+
+    expect($post->refresh()->is_highlighted)->toBeFalse();
+});

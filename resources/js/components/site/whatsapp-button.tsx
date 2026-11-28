@@ -12,6 +12,7 @@ const dismissedStorageKey = 'whatsapp-bubble-dismissed';
 /**
  * Floating WhatsApp button. It is sticky inside the page, so it follows the viewport
  * while scrolling and comes to rest just above the footer instead of covering it.
+ * Below large screens its text bubble makes way for the announcement card.
  */
 export default function WhatsAppButton({ url, labels }: Props) {
     const [isBubbleVisible, setIsBubbleVisible] = useState(false);
@@ -49,7 +50,7 @@ export default function WhatsAppButton({ url, labels }: Props) {
         <div className="pointer-events-none sticky bottom-0 z-30 h-0">
             <div className="absolute right-4 bottom-4 flex items-center gap-3 sm:right-6 sm:bottom-6">
                 {isBubbleVisible && (
-                    <div className="pointer-events-auto flex animate-in items-center gap-2 duration-300 fade-in slide-in-from-right-2">
+                    <div className="pointer-events-auto flex animate-in items-center gap-2 duration-300 fade-in slide-in-from-right-2 group-has-data-announcement/site:max-lg:hidden">
                         <a
                             href={url}
                             target="_blank"

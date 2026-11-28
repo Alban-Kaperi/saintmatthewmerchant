@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\Post;
 use Illuminate\Support\Facades\App;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -85,10 +86,12 @@ class LocalizedPage
                 'languageNames' => self::languageNames(),
                 'homeUrl' => self::url('home', $locale),
                 'postsUrl' => self::url('posts.index', $locale),
+                'privacyUrl' => self::url('privacy', $locale),
                 'content' => trans('site'),
                 'contact' => self::contactDetails(),
                 'vatNumber' => config('site.vat_number'),
                 'social' => self::socialLinks(),
+                'announcement' => self::announcement($locale),
             ],
             ...$props,
         ])->withViewData([
@@ -97,12 +100,34 @@ class LocalizedPage
                 'description' => $seo['description'],
                 'canonical' => $alternates[$locale],
                 'ogLocale' => trans('site.meta.og_locale'),
+                'ogLocaleAlternates' => collect(self::locales())
+                    ->reject(fn (string $code): bool => $code === $locale)
+                    ->map(fn (string $code): string => trans('site.meta.og_locale', locale: $code))
+                    ->values()
+                    ->all(),
                 'type' => $seo['type'] ?? 'website',
                 'image' => $seo['image'] ?? asset('images/og-image.jpg'),
                 'alternates' => [...$alternates, 'x-default' => $alternates[self::defaultLocale()]],
                 'schema' => $seo['schema'] ?? null,
             ],
         ]);
+    }
+
+    /**
+     * Get the post the admin highlighted, or null when none is.
+     *
+     * @return array{id: int, title: string, thumbnailUrl: string, url: string}|null
+     */
+    public static function announcement(string $locale): ?array
+    {
+        $post = Post::query()->where('is_highlighted', true)->first();
+
+        return $post ? [
+            'id' => $post->id,
+            'title' => $post->titleFor($locale),
+            'thumbnailUrl' => $post->thumbnail_url,
+            'url' => self::url('posts.show', $locale, ['post' => $post->slug]),
+        ] : null;
     }
 
     /**

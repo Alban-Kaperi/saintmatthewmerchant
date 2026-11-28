@@ -33,6 +33,7 @@ class UpdatePostRequest extends FormRequest
             'translations.*.title' => ['nullable', 'string', 'max:255', 'required_with:translations.*.body'],
             'translations.*.body' => ['nullable', 'string', 'max:100000', 'required_with:translations.*.title'],
             'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'is_highlighted' => ['boolean'],
         ];
     }
 }

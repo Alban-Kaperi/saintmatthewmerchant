@@ -1,4 +1,4 @@
-import { Form } from '@inertiajs/react';
+import { Form, Link } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import { store } from '@/routes/contact';
 import type { SiteContent, SiteLocale } from '@/types/site';
@@ -6,12 +6,19 @@ import type { SiteContent, SiteLocale } from '@/types/site';
 type Props = {
     labels: SiteContent['clients']['form'];
     locale: SiteLocale;
+    privacyUrl: string;
+    privacyLabel: string;
 };
 
 const fieldClassName =
     'w-full border border-hairline bg-white px-4 py-3 text-base text-ink transition-colors outline-none focus:border-bronze-deep focus:ring-2 focus:ring-bronze/40 aria-invalid:border-red-600';
 
-export default function ContactForm({ labels, locale }: Props) {
+export default function ContactForm({
+    labels,
+    locale,
+    privacyUrl,
+    privacyLabel,
+}: Props) {
     return (
         <Form
             {...store.form()}
@@ -75,6 +82,24 @@ export default function ContactForm({ labels, locale }: Props) {
 
                     <div className="flex flex-col gap-2.5">
                         <label
+                            htmlFor="phone"
+                            className="text-sm font-medium text-ink"
+                        >
+                            {labels.phone}
+                        </label>
+                        <input
+                            id="phone"
+                            name="phone"
+                            type="tel"
+                            autoComplete="tel"
+                            aria-invalid={errors.phone ? true : undefined}
+                            className={fieldClassName}
+                        />
+                        <InputError message={errors.phone} />
+                    </div>
+
+                    <div className="flex flex-col gap-2.5">
+                        <label
                             htmlFor="message"
                             className="text-sm font-medium text-ink"
                         >
@@ -89,6 +114,31 @@ export default function ContactForm({ labels, locale }: Props) {
                             className={`${fieldClassName} resize-y`}
                         />
                         <InputError message={errors.message} />
+                    </div>
+
+                    <div className="flex flex-col gap-2.5">
+                        <label className="flex items-start gap-3 text-sm leading-relaxed text-stone">
+                            <input
+                                type="checkbox"
+                                name="consent"
+                                value="1"
+                                required
+                                aria-invalid={errors.consent ? true : undefined}
+                                className="mt-0.5 size-4 shrink-0 border border-hairline text-ink accent-ink"
+                            />
+                            <span>
+                                {labels.consent}{' '}
+                                <Link
+                                    href={privacyUrl}
+                                    target="_blank"
+                                    className="font-medium text-ink underline underline-offset-4 hover:text-bronze-deep"
+                                >
+                                    {privacyLabel}
+                                </Link>
+                                .
+                            </span>
+                        </label>
+                        <InputError message={errors.consent} />
                     </div>
 
                     <button

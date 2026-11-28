@@ -82,7 +82,9 @@ return [
         'form' => [
             'name' => 'Emri i plotë',
             'email' => 'Email',
+            'phone' => 'Numri i telefonit (opsionale)',
             'message' => 'Si mund t’ju ndihmojmë?',
+            'consent' => 'Pajtohem me përpunimin e të dhënave të mia personale sipas',
             'submit' => 'Dërgo kërkesën',
             'sending' => 'Duke u dërguar…',
             'success' => 'Faleminderit. Kërkesa juaj u dërgua dhe do t’ju kontaktojmë së shpejti.',
@@ -101,6 +103,11 @@ return [
         'previous' => 'Para',
         'next' => 'Pas',
         'pagination' => 'Faqet e postimeve',
+        'view' => [
+            'label' => 'Shfaq postimet si',
+            'cards' => 'Karta',
+            'list' => 'Listë',
+        ],
     ],
 
     'whatsapp' => [
@@ -110,10 +117,74 @@ return [
         'message' => 'Përshëndetje Saint Matthew Merchant, do të doja disa informacione.',
     ],
 
+    'announcement' => [
+        'badge' => 'E re',
+        'dismiss' => 'Mbyll njoftimin',
+    ],
+
+    'cookie_consent' => [
+        'message' => 'Kjo faqe përdor vetëm cookie të nevojshme për funksionimin e saj dhe ruan në shfletuesin tuaj zgjedhje si mbyllja e këtij njoftimi. Nuk përdorim cookie për gjurmim apo reklamim.',
+        'accept' => 'Kam kuptuar',
+        'privacy_link' => 'Mëso më shumë',
+    ],
+
+    'privacy' => [
+        'meta_title' => 'Politika e privatësisë — Saint Matthew Merchant LLC',
+        'meta_description' => 'Si Saint Matthew Merchant LLC mbledh, përdor dhe mbron të dhënat personale të vizitorëve dhe klientëve të saj.',
+        'eyebrow' => 'Privatësia',
+        'title' => 'Politika e privatësisë.',
+        'updated' => 'Përditësuar për herë të fundit në nëntor 2026',
+        'intro' => 'Kjo politikë shpjegon çfarë të dhënash personale mbledh Saint Matthew Merchant LLC përmes kësaj faqeje, pse i mbledhim dhe çfarë të drejtash keni mbi to. Ne veprojmë sipas legjislacionit për mbrojtjen e të dhënave personale në Kosovë, Shqipëri dhe Maqedoninë e Veriut.',
+        'sections' => [
+            [
+                'title' => 'Të dhënat që mbledhim',
+                'paragraphs' => [
+                    'Kur plotësoni formularin e kontaktit, mbledhim emrin, email-in, numrin e telefonit (nëse e jepni) dhe mesazhin që shkruani, së bashku me gjuhën e faqes që po përdorni.',
+                    'Nuk mbledhim të dhëna financiare apo dokumente identifikimi përmes kësaj faqeje.',
+                ],
+            ],
+            [
+                'title' => 'Si i përdorim të dhënat',
+                'paragraphs' => [
+                    'Përdorim këto të dhëna vetëm për t’iu përgjigjur kërkesës suaj, për t’ju dhënë informacion ose ofertë, dhe për të mbajtur një regjistër të brendshëm të komunikimit me klientët.',
+                    'Nuk i shesim dhe nuk i ndajmë të dhënat tuaja me palë të treta për qëllime marketingu.',
+                ],
+            ],
+            [
+                'title' => 'Cookie dhe memoria e shfletuesit',
+                'paragraphs' => [
+                    'Kjo faqe përdor dy cookie që janë të nevojshme për funksionimin e saj: një cookie sesioni dhe një cookie sigurie (XSRF-TOKEN) që mbron formularin e kontaktit nga dërgimet e falsifikuara. Të dyja skadojnë pas rreth dy orësh pa aktivitet.',
+                    'Për sesionin, serveri ynë ruan përkohësisht adresën tuaj IP dhe llojin e shfletuesit, që faqja të funksionojë dhe të mbetet e sigurt.',
+                    'Gjithashtu përdorim memorien e shfletuesit (localStorage) për të mbajtur mend nëse e keni mbyllur njoftimin për cookie, mënyrën e shfaqjes së postimeve që keni zgjedhur, nëse e keni mbyllur butonin e WhatsApp-it dhe cilin njoftim për një postim të ri keni mbyllur.',
+                    'Nuk përdorim cookie për gjurmim, analitikë apo reklamim. Zgjedhjet e ruajtura në memorien e shfletuesit mbeten në pajisjen tuaj dhe nuk na dërgohen.',
+                ],
+            ],
+            [
+                'title' => 'Ruajtja e të dhënave',
+                'paragraphs' => [
+                    'Kërkesat e dërguara përmes formularit ruhen për aq kohë sa është e nevojshme për t’iu përgjigjur dhe për qëllime të ligjshme biznesi, më pas fshihen me kërkesën tuaj.',
+                ],
+            ],
+            [
+                'title' => 'Të drejtat tuaja',
+                'paragraphs' => [
+                    'Keni të drejtë të kërkoni të shihni, të korrigjoni ose të fshini të dhënat tuaja personale që ne ruajmë. Për çdo kërkesë të tillë na kontaktoni me të dhënat në fund të kësaj faqeje.',
+                ],
+            ],
+            [
+                'title' => 'Na kontaktoni',
+                'paragraphs' => [
+                    'Për pyetje rreth kësaj politike ose të dhënave tuaja, na kontaktoni këtu:',
+                ],
+            ],
+        ],
+    ],
+
     'footer' => [
         'vat' => 'Kodi TVSH',
         'established' => 'Themeluar sipas ligjeve të Republikës së Kosovës',
         'rights' => 'Të gjitha të drejtat e rezervuara.',
+        'privacy' => 'Politika e privatësisë',
     ],
 
 ];

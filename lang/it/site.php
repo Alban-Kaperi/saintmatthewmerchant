@@ -82,7 +82,9 @@ return [
         'form' => [
             'name' => 'Nome e cognome',
             'email' => 'Email',
+            'phone' => 'Numero di telefono (facoltativo)',
             'message' => 'Come possiamo aiutarvi?',
+            'consent' => 'Acconsento al trattamento dei miei dati personali come descritto nella',
             'submit' => 'Invia la richiesta',
             'sending' => 'Invio in corso…',
             'success' => 'Grazie. La vostra richiesta è stata inviata e vi ricontatteremo al più presto.',
@@ -101,6 +103,11 @@ return [
         'previous' => 'Precedente',
         'next' => 'Successiva',
         'pagination' => 'Pagine degli articoli',
+        'view' => [
+            'label' => 'Mostra gli articoli come',
+            'cards' => 'Schede',
+            'list' => 'Elenco',
+        ],
     ],
 
     'whatsapp' => [
@@ -110,10 +117,74 @@ return [
         'message' => 'Buongiorno Saint Matthew Merchant, vorrei avere alcune informazioni.',
     ],
 
+    'announcement' => [
+        'badge' => 'Novità',
+        'dismiss' => 'Chiudi l’annuncio',
+    ],
+
+    'cookie_consent' => [
+        'message' => 'Questo sito utilizza solo i cookie necessari al suo funzionamento e salva nel vostro browser scelte come la chiusura di questo avviso. Non utilizziamo cookie di tracciamento o pubblicitari.',
+        'accept' => 'Ho capito',
+        'privacy_link' => 'Maggiori informazioni',
+    ],
+
+    'privacy' => [
+        'meta_title' => 'Informativa sulla privacy — Saint Matthew Merchant LLC',
+        'meta_description' => 'Come Saint Matthew Merchant LLC raccoglie, utilizza e protegge i dati personali dei visitatori e dei clienti.',
+        'eyebrow' => 'Privacy',
+        'title' => 'Informativa sulla privacy.',
+        'updated' => 'Ultimo aggiornamento: novembre 2026',
+        'intro' => 'Questa informativa spiega quali dati personali raccoglie Saint Matthew Merchant LLC attraverso questo sito, perché li raccogliamo e quali diritti avete su di essi. Operiamo secondo le leggi sulla protezione dei dati personali del Kosovo, dell’Albania e della Macedonia del Nord.',
+        'sections' => [
+            [
+                'title' => 'Dati che raccogliamo',
+                'paragraphs' => [
+                    'Quando compilate il modulo di contatto, raccogliamo il vostro nome, indirizzo email, numero di telefono (se fornito) e il messaggio che scrivete, insieme alla lingua del sito che state utilizzando.',
+                    'Non raccogliamo dati finanziari o documenti di identità attraverso questo sito.',
+                ],
+            ],
+            [
+                'title' => 'Come li utilizziamo',
+                'paragraphs' => [
+                    'Utilizziamo questi dati solo per rispondere alla vostra richiesta, per fornirvi informazioni o un preventivo, e per mantenere un registro interno delle comunicazioni con i clienti.',
+                    'Non vendiamo né condividiamo i vostri dati con terze parti per scopi di marketing.',
+                ],
+            ],
+            [
+                'title' => 'Cookie e memoria del browser',
+                'paragraphs' => [
+                    'Questo sito utilizza due cookie necessari al suo funzionamento: un cookie di sessione e un cookie di sicurezza (XSRF-TOKEN) che protegge il modulo di contatto da invii contraffatti. Entrambi scadono dopo circa due ore di inattività.',
+                    'Per la sessione, il nostro server conserva temporaneamente il vostro indirizzo IP e il tipo di browser, per far funzionare il sito e mantenerlo sicuro.',
+                    'Utilizziamo inoltre la memoria del browser (localStorage) per ricordare se avete chiuso l’avviso sui cookie, la visualizzazione degli articoli che avete scelto, se avete chiuso il pulsante di WhatsApp e quale avviso di un nuovo articolo avete chiuso.',
+                    'Non utilizziamo cookie di tracciamento, analitici o pubblicitari. Le scelte salvate nella memoria del browser restano sul vostro dispositivo e non ci vengono inviate.',
+                ],
+            ],
+            [
+                'title' => 'Conservazione dei dati',
+                'paragraphs' => [
+                    'Le richieste inviate tramite il modulo sono conservate per il tempo necessario a rispondere e per legittimi scopi aziendali, e vengono cancellate su vostra richiesta.',
+                ],
+            ],
+            [
+                'title' => 'I vostri diritti',
+                'paragraphs' => [
+                    'Avete il diritto di chiedere di vedere, correggere o cancellare i dati personali che conserviamo su di voi. Per qualsiasi richiesta usate i recapiti in fondo a questa pagina.',
+                ],
+            ],
+            [
+                'title' => 'Contattateci',
+                'paragraphs' => [
+                    'Per domande su questa informativa o sui vostri dati, contattateci qui:',
+                ],
+            ],
+        ],
+    ],
+
     'footer' => [
         'vat' => 'Partita IVA',
         'established' => 'Costituita secondo le leggi della Repubblica del Kosovo',
         'rights' => 'Tutti i diritti riservati.',
+        'privacy' => 'Informativa sulla privacy',
     ],
 
 ];

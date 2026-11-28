@@ -11,11 +11,16 @@
         </style>
 
         <link rel="icon" href="/favicon.ico" sizes="any">
+        <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/site.webmanifest">
+        <meta name="theme-color" content="#17130f">
+
+        {{-- Only the public pages, which come with SEO tags, may appear in search engines. --}}
+        <meta name="robots" content="{{ isset($seo) ? 'index, follow, max-image-preview:large' : 'noindex, nofollow' }}">
 
         @isset($seo)
             <meta name="description" content="{{ $seo['description'] }}">
-            <meta name="theme-color" content="#17130f">
             <link rel="canonical" href="{{ $seo['canonical'] }}">
             @foreach ($seo['alternates'] as $hreflang => $url)
                 <link rel="alternate" hreflang="{{ $hreflang }}" href="{{ $url }}">
@@ -27,7 +32,11 @@
             <meta property="og:description" content="{{ $seo['description'] }}">
             <meta property="og:url" content="{{ $seo['canonical'] }}">
             <meta property="og:image" content="{{ $seo['image'] }}">
+            <meta property="og:image:alt" content="{{ $seo['title'] }}">
             <meta property="og:locale" content="{{ $seo['ogLocale'] }}">
+            @foreach ($seo['ogLocaleAlternates'] as $ogLocale)
+                <meta property="og:locale:alternate" content="{{ $ogLocale }}">
+            @endforeach
             <meta name="twitter:card" content="summary_large_image">
             <meta name="twitter:title" content="{{ $seo['title'] }}">
             <meta name="twitter:description" content="{{ $seo['description'] }}">

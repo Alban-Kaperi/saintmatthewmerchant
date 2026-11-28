@@ -5,6 +5,7 @@ export type AdminContactRequest = {
     id: number;
     name: string;
     email: string;
+    phone: string | null;
     message: string;
     locale: string;
     isRead: boolean;
@@ -35,6 +36,7 @@ export default function RequestRow({
                         {request.name}
                         <span className="ml-2 text-sm font-normal text-muted-stone">
                             {request.email}
+                            {request.phone && ` · ${request.phone}`}
                         </span>
                     </p>
                     <p

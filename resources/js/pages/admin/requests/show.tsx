@@ -92,6 +92,21 @@ export default function AdminRequestsShow({
                             </a>
                         </dd>
                     </div>
+                    {contactRequest.phone && (
+                        <div>
+                            <dt className="text-xs font-medium tracking-[0.2em] text-muted-stone uppercase">
+                                Phone
+                            </dt>
+                            <dd className="mt-1">
+                                <a
+                                    href={`tel:${contactRequest.phone}`}
+                                    className="underline decoration-hairline underline-offset-4 hover:decoration-ink"
+                                >
+                                    {contactRequest.phone}
+                                </a>
+                            </dd>
+                        </div>
+                    )}
                     <div>
                         <dt className="text-xs font-medium tracking-[0.2em] text-muted-stone uppercase">
                             Received

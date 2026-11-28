@@ -23,4 +23,12 @@ class PostFactory extends Factory
             'thumbnail_path' => 'posts/'.fake()->uuid().'.jpg',
         ];
     }
+
+    /**
+     * The post the website draws attention to.
+     */
+    public function highlighted(): static
+    {
+        return $this->state(fn (): array => ['is_highlighted' => true]);
+    }
 }

@@ -12,6 +12,7 @@ test('the sitemap lists every page in every language', function () {
         ->assertSee('<loc>'.route('localized.home', ['locale' => 'en']).'</loc>', false)
         ->assertSee('<loc>'.route('localized.home', ['locale' => 'it']).'</loc>', false)
         ->assertSee('<loc>'.route('posts.index').'</loc>', false)
+        ->assertSee('<loc>'.route('privacy').'</loc>', false)
         ->assertSee('<loc>'.route('posts.show', $post).'</loc>', false)
         ->assertSee('<loc>'.route('localized.posts.show', ['locale' => 'it', 'post' => $post]).'</loc>', false);
 });

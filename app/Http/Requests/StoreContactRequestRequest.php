@@ -28,9 +28,23 @@ class StoreContactRequestRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:30'],
             'message' => ['required', 'string', 'max:5000'],
             'locale' => ['required', Rule::in(config('site.locales'))],
+            'consent' => ['accepted'],
             'website' => ['prohibited'],
+        ];
+    }
+
+    /**
+     * Get custom messages for validator errors.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'consent.accepted' => 'Please confirm you agree with the Privacy Policy.',
         ];
     }
 }

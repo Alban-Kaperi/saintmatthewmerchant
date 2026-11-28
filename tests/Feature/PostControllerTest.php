@@ -88,3 +88,42 @@ test('a post is shown in the visitor language when translated, and in albanian o
     $this->get(route('localized.posts.index', ['locale' => 'en']))
         ->assertInertia(fn (Assert $page) => $page->where('posts.data.0.title', 'English title'));
 });
+
+test('the highlighted post is announced in the language being browsed', function () {
+    Post::factory()->create();
+    $post = Post::factory()->highlighted()->create([
+        'title' => 'Rezidenca juaj',
+        'translations' => ['en' => ['title' => 'Your residence', 'body' => 'Text']],
+    ]);
+
+    $this->get(route('localized.home', ['locale' => 'en']))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('site.announcement.id', $post->id)
+            ->where('site.announcement.title', 'Your residence')
+            ->where('site.announcement.url', route('localized.posts.show', ['locale' => 'en', 'post' => $post]))
+        );
+});
+
+test('nothing is announced when no post is highlighted', function () {
+    Post::factory()->create();
+
+    $this->get(route('home'))
+        ->assertInertia(fn (Assert $page) => $page->where('site.announcement', null));
+});
+
+test('a translated post page is titled in the language being browsed', function () {
+    $post = Post::factory()->create([
+        'title' => 'Rezidenca juaj',
+        'translations' => ['en' => ['title' => 'Your residence', 'body' => 'Text']],
+    ]);
+
+    $this->get(route('localized.posts.show', ['locale' => 'en', 'post' => $post]))
+        ->assertSee('<meta property="og:title" content="Your residence — Saint Matthew Merchant LLC">', false);
+});
+
+test('later pages of the post list are canonical to themselves', function () {
+    Post::factory()->count(10)->create();
+
+    $this->get(route('posts.index', ['page' => 2]))
+        ->assertSee('<link rel="canonical" href="'.route('posts.index', ['page' => 2]).'">', false);
+});

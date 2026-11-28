@@ -19,11 +19,12 @@ use Illuminate\Support\Str;
  * @property string $body
  * @property array<string, array{title: string, body: string}>|null $translations
  * @property string $thumbnail_path
+ * @property bool $is_highlighted
  * @property-read string $thumbnail_url
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
-#[Fillable(['title', 'body', 'translations', 'thumbnail_path'])]
+#[Fillable(['title', 'body', 'translations', 'thumbnail_path', 'is_highlighted'])]
 class Post extends Model
 {
     /** @use HasFactory<PostFactory> */
@@ -34,17 +35,30 @@ class Post extends Model
      */
     protected function casts(): array
     {
-        return ['translations' => 'array'];
+        return ['translations' => 'array', 'is_highlighted' => 'boolean'];
     }
 
     /**
      * Give each new post a unique slug based on its title. The slug never changes afterwards,
      * so links that were already shared or indexed keep working when the title is edited.
+     *
+     * Only one post is highlighted at a time, so highlighting a post takes it over from any other.
      */
     protected static function booted(): void
     {
         static::creating(function (Post $post): void {
             $post->slug ??= static::uniqueSlug($post->title);
+        });
+
+        static::saved(function (Post $post): void {
+            if ($post->is_highlighted) {
+                // The base query leaves the other posts' "updated_at" untouched.
+                static::query()
+                    ->whereKeyNot($post->getKey())
+                    ->where('is_highlighted', true)
+                    ->toBase()
+                    ->update(['is_highlighted' => false]);
+            }
         });
 
         static::deleted(function (Post $post): void {

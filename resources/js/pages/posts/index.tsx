@@ -1,7 +1,9 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, LayoutGrid, List } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import Eyebrow from '@/components/site/eyebrow';
 import SiteLayout, { siteContainer } from '@/components/site/site-layout';
+import { cn } from '@/lib/utils';
 import type { Site } from '@/types/site';
 
 type PostSummary = {
@@ -25,6 +27,10 @@ type Props = {
     };
 };
 
+type View = 'cards' | 'list';
+
+const VIEW_STORAGE_KEY = 'posts-view';
+
 function ReadMore({
     label,
     className = '',
@@ -43,9 +49,79 @@ function ReadMore({
     );
 }
 
+/** Remembers the visitor's choice for this browser. Storage can be blocked, so every access is guarded. */
+function useStoredView(): [View, (view: View) => void] {
+    const [view, setView] = useState<View>('cards');
+
+    useEffect(() => {
+        try {
+            if (window.localStorage.getItem(VIEW_STORAGE_KEY) === 'list') {
+                setView('list');
+            }
+        } catch {
+            // Storage unavailable: keep the default view.
+        }
+    }, []);
+
+    const changeView = (next: View) => {
+        setView(next);
+
+        try {
+            window.localStorage.setItem(VIEW_STORAGE_KEY, next);
+        } catch {
+            // Storage unavailable: the choice lasts for this visit only.
+        }
+    };
+
+    return [view, changeView];
+}
+
+function ViewToggle({
+    view,
+    onChange,
+    labels,
+}: {
+    view: View;
+    onChange: (view: View) => void;
+    labels: { cards: string; list: string; label: string };
+}) {
+    const options = [
+        { value: 'cards', label: labels.cards, Icon: LayoutGrid },
+        { value: 'list', label: labels.list, Icon: List },
+    ] as const;
+
+    return (
+        <div
+            role="group"
+            aria-label={labels.label}
+            className="flex w-fit border border-hairline bg-white p-0.5"
+        >
+            {options.map(({ value, label, Icon }) => (
+                <button
+                    key={value}
+                    type="button"
+                    onClick={() => onChange(value)}
+                    aria-pressed={view === value}
+                    className={cn(
+                        'flex items-center gap-2 px-4 py-2 text-sm transition-colors',
+                        view === value
+                            ? 'bg-ink font-medium text-ivory'
+                            : 'text-muted-stone hover:text-ink',
+                    )}
+                >
+                    <Icon className="size-4" aria-hidden="true" />
+                    {label}
+                </button>
+            ))}
+        </div>
+    );
+}
+
 export default function PostsIndex({ site, posts }: Props) {
     const { content } = site;
-    const showFeatured = posts.current_page === 1 && posts.data.length > 1;
+    const [view, changeView] = useStoredView();
+    const showFeatured =
+        view === 'cards' && posts.current_page === 1 && posts.data.length > 1;
     const featured = showFeatured ? posts.data[0] : null;
     const rest = showFeatured ? posts.data.slice(1) : posts.data;
 
@@ -84,50 +160,19 @@ export default function PostsIndex({ site, posts }: Props) {
                             </p>
                         ) : (
                             <>
-                                {featured && (
-                                    <article className="group relative grid border border-hairline bg-paper lg:grid-cols-[1.25fr_1fr]">
-                                        <div className="overflow-hidden bg-sand">
-                                            <img
-                                                src={featured.thumbnailUrl}
-                                                alt=""
-                                                width={1200}
-                                                height={800}
-                                                fetchPriority="high"
-                                                className="aspect-[3/2] size-full object-cover transition-transform duration-700 group-hover:scale-[1.03] lg:aspect-auto"
-                                            />
-                                        </div>
-                                        <div className="flex flex-col justify-center gap-5 p-7 sm:p-10 lg:p-14">
-                                            <time
-                                                dateTime={featured.dateTime}
-                                                className="text-xs font-medium tracking-[0.2em] text-bronze-deep uppercase"
-                                            >
-                                                {featured.date}
-                                            </time>
-                                            <h2 className="font-display text-[2rem] leading-[1.1] sm:text-4xl lg:text-[2.6rem]">
-                                                <Link
-                                                    href={featured.url}
-                                                    className="after:absolute after:inset-0"
-                                                >
-                                                    {featured.title}
-                                                </Link>
-                                            </h2>
-                                            <p className="line-clamp-4 leading-relaxed text-stone">
-                                                {featured.excerpt}
-                                            </p>
-                                            <ReadMore
-                                                label={content.posts.read_more}
-                                            />
-                                        </div>
-                                    </article>
-                                )}
+                                <div className="mb-8 flex justify-end">
+                                    <ViewToggle
+                                        view={view}
+                                        onChange={changeView}
+                                        labels={content.posts.view}
+                                    />
+                                </div>
 
-                                {rest.length > 0 && (
-                                    <ul
-                                        className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${featured ? 'mt-6 sm:mt-8' : ''}`}
-                                    >
-                                        {rest.map((post) => (
+                                {view === 'list' ? (
+                                    <ul className="flex flex-col divide-y divide-hairline border-y border-hairline">
+                                        {posts.data.map((post) => (
                                             <li key={post.id}>
-                                                <article className="group relative flex h-full flex-col border border-hairline bg-paper transition-colors hover:border-ink">
+                                                <article className="group relative grid gap-5 py-6 sm:grid-cols-[14rem_1fr] sm:items-center sm:gap-8 lg:grid-cols-[18rem_1fr]">
                                                     <div className="overflow-hidden bg-sand">
                                                         <img
                                                             src={
@@ -141,7 +186,7 @@ export default function PostsIndex({ site, posts }: Props) {
                                                             className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                                                         />
                                                     </div>
-                                                    <div className="flex flex-1 flex-col gap-3 p-6">
+                                                    <div className="flex flex-col gap-2">
                                                         <time
                                                             dateTime={
                                                                 post.dateTime
@@ -150,15 +195,15 @@ export default function PostsIndex({ site, posts }: Props) {
                                                         >
                                                             {post.date}
                                                         </time>
-                                                        <h2 className="font-display text-[1.65rem] leading-tight">
+                                                        <h2 className="font-display text-[1.6rem] leading-tight">
                                                             <Link
                                                                 href={post.url}
-                                                                className="after:absolute after:inset-0"
+                                                                className="underline-offset-4 group-hover:underline after:absolute after:inset-0"
                                                             >
                                                                 {post.title}
                                                             </Link>
                                                         </h2>
-                                                        <p className="line-clamp-3 leading-relaxed text-stone">
+                                                        <p className="line-clamp-2 leading-relaxed text-stone">
                                                             {post.excerpt}
                                                         </p>
                                                         <ReadMore
@@ -166,13 +211,120 @@ export default function PostsIndex({ site, posts }: Props) {
                                                                 content.posts
                                                                     .read_more
                                                             }
-                                                            className="mt-auto pt-3"
+                                                            className="pt-1"
                                                         />
                                                     </div>
                                                 </article>
                                             </li>
                                         ))}
                                     </ul>
+                                ) : (
+                                    <>
+                                        {featured && (
+                                            <article className="group relative grid border border-hairline bg-paper lg:grid-cols-[1.25fr_1fr]">
+                                                <div className="overflow-hidden bg-sand">
+                                                    <img
+                                                        src={
+                                                            featured.thumbnailUrl
+                                                        }
+                                                        alt=""
+                                                        width={1200}
+                                                        height={800}
+                                                        fetchPriority="high"
+                                                        className="aspect-[3/2] size-full object-cover transition-transform duration-700 group-hover:scale-[1.03] lg:aspect-auto"
+                                                    />
+                                                </div>
+                                                <div className="flex flex-col justify-center gap-5 p-7 sm:p-10 lg:p-14">
+                                                    <time
+                                                        dateTime={
+                                                            featured.dateTime
+                                                        }
+                                                        className="text-xs font-medium tracking-[0.2em] text-bronze-deep uppercase"
+                                                    >
+                                                        {featured.date}
+                                                    </time>
+                                                    <h2 className="font-display text-[2rem] leading-[1.1] sm:text-4xl lg:text-[2.6rem]">
+                                                        <Link
+                                                            href={featured.url}
+                                                            className="after:absolute after:inset-0"
+                                                        >
+                                                            {featured.title}
+                                                        </Link>
+                                                    </h2>
+                                                    <p className="line-clamp-4 leading-relaxed text-stone">
+                                                        {featured.excerpt}
+                                                    </p>
+                                                    <ReadMore
+                                                        label={
+                                                            content.posts
+                                                                .read_more
+                                                        }
+                                                    />
+                                                </div>
+                                            </article>
+                                        )}
+
+                                        {rest.length > 0 && (
+                                            <ul
+                                                className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${featured ? 'mt-6 sm:mt-8' : ''}`}
+                                            >
+                                                {rest.map((post) => (
+                                                    <li key={post.id}>
+                                                        <article className="group relative flex h-full flex-col border border-hairline bg-paper transition-colors hover:border-ink">
+                                                            <div className="overflow-hidden bg-sand">
+                                                                <img
+                                                                    src={
+                                                                        post.thumbnailUrl
+                                                                    }
+                                                                    alt=""
+                                                                    width={800}
+                                                                    height={600}
+                                                                    loading="lazy"
+                                                                    decoding="async"
+                                                                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                                                />
+                                                            </div>
+                                                            <div className="flex flex-1 flex-col gap-3 p-6">
+                                                                <time
+                                                                    dateTime={
+                                                                        post.dateTime
+                                                                    }
+                                                                    className="text-xs font-medium tracking-[0.2em] text-bronze-deep uppercase"
+                                                                >
+                                                                    {post.date}
+                                                                </time>
+                                                                <h2 className="font-display text-[1.65rem] leading-tight">
+                                                                    <Link
+                                                                        href={
+                                                                            post.url
+                                                                        }
+                                                                        className="after:absolute after:inset-0"
+                                                                    >
+                                                                        {
+                                                                            post.title
+                                                                        }
+                                                                    </Link>
+                                                                </h2>
+                                                                <p className="line-clamp-3 leading-relaxed text-stone">
+                                                                    {
+                                                                        post.excerpt
+                                                                    }
+                                                                </p>
+                                                                <ReadMore
+                                                                    label={
+                                                                        content
+                                                                            .posts
+                                                                            .read_more
+                                                                    }
+                                                                    className="mt-auto pt-3"
+                                                                />
+                                                            </div>
+                                                        </article>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        )}
+                                    </>
                                 )}
                             </>
                         )}

@@ -92,3 +92,11 @@ test('the vat number comes from the configuration', function () {
     $this->get(route('home'))
         ->assertInertia(fn (Assert $page) => $page->where('site.vatNumber', '123456789'));
 });
+
+test('public pages can be indexed and other pages cannot', function () {
+    $this->get(route('home'))
+        ->assertSee('<meta name="robots" content="index, follow, max-image-preview:large">', false);
+
+    $this->get(route('login'))
+        ->assertSee('<meta name="robots" content="noindex, nofollow">', false);
+});

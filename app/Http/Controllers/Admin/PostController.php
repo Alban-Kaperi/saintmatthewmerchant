@@ -29,6 +29,7 @@ class PostController extends Controller
                     'title' => $post->title,
                     'thumbnailUrl' => $post->thumbnail_url,
                     'createdAt' => $post->created_at->isoFormat('LL'),
+                    'isHighlighted' => $post->is_highlighted,
                     'publicUrl' => LocalizedPage::url('posts.show', LocalizedPage::defaultLocale(), ['post' => $post->slug]),
                 ]),
         ]);
@@ -52,6 +53,7 @@ class PostController extends Controller
         Post::create([
             ...$request->postContent(),
             'thumbnail_path' => ThumbnailImage::store($request->file('thumbnail')),
+            'is_highlighted' => $request->boolean('is_highlighted'),
         ]);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Post published.')]);
@@ -72,6 +74,7 @@ class PostController extends Controller
                 'body' => $post->body,
                 'translations' => $post->translations ?? (object) [],
                 'thumbnailUrl' => $post->thumbnail_url,
+                'isHighlighted' => $post->is_highlighted,
                 'publicUrl' => LocalizedPage::url('posts.show', LocalizedPage::defaultLocale(), ['post' => $post->slug]),
             ],
         ]);
@@ -83,6 +86,7 @@ class PostController extends Controller
     public function update(UpdatePostRequest $request, Post $post): RedirectResponse
     {
         $post->fill($request->postContent());
+        $post->is_highlighted = $request->boolean('is_highlighted');
 
         if ($request->hasFile('thumbnail')) {
             $previousThumbnail = $post->thumbnail_path;

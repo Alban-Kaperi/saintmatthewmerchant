@@ -13,6 +13,7 @@ type Props = {
         body: string;
         translations: Record<string, { title: string; body: string }>;
         thumbnailUrl: string;
+        isHighlighted: boolean;
         publicUrl: string;
     };
 };

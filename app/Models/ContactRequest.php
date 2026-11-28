@@ -14,13 +14,14 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property string $name
  * @property string $email
+ * @property string|null $phone
  * @property string $message
  * @property string $locale
  * @property Carbon|null $read_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'email', 'message', 'locale'])]
+#[Fillable(['name', 'email', 'phone', 'message', 'locale'])]
 class ContactRequest extends Model
 {
     /** @use HasFactory<ContactRequestFactory> */
@@ -52,7 +53,7 @@ class ContactRequest extends Model
     /**
      * Get the request as shown in the admin area.
      *
-     * @return array{id: int, name: string, email: string, message: string, locale: string, isRead: bool, receivedAt: string, receivedAgo: string}
+     * @return array{id: int, name: string, email: string, phone: string|null, message: string, locale: string, isRead: bool, receivedAt: string, receivedAgo: string}
      */
     public function toAdminArray(): array
     {
@@ -60,6 +61,7 @@ class ContactRequest extends Model
             'id' => $this->id,
             'name' => $this->name,
             'email' => $this->email,
+            'phone' => $this->phone,
             'message' => $this->message,
             'locale' => $this->locale,
             'isRead' => $this->read_at !== null,

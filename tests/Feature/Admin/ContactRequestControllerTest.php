@@ -44,6 +44,14 @@ test('the unread filter only lists new requests', function () {
         );
 });
 
+test('the admin sees the phone number when the visitor provided one', function () {
+    $contactRequest = ContactRequest::factory()->create(['phone' => '+355691234567']);
+
+    $this->actingAs(User::factory()->create())
+        ->get(route('admin.requests.show', $contactRequest))
+        ->assertInertia(fn (Assert $page) => $page->where('contactRequest.phone', '+355691234567'));
+});
+
 test('opening a request shows it and marks it as read', function () {
     $contactRequest = ContactRequest::factory()->create(['message' => "Line one\nLine two"]);
 

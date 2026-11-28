@@ -20,6 +20,7 @@ type Props = {
         body: string;
         translations: Record<string, Content>;
         thumbnailUrl: string;
+        isHighlighted: boolean;
     };
     submitLabel: string;
 };
@@ -225,6 +226,28 @@ export default function PostForm({
                                 </div>
                             </div>
                         ))}
+
+                        <label className="flex items-start gap-3 border border-hairline bg-paper p-4">
+                            <input
+                                type="checkbox"
+                                name="is_highlighted"
+                                value="1"
+                                defaultChecked={post?.isHighlighted}
+                                className="mt-1 size-4 shrink-0 accent-ink"
+                            />
+                            <span className="grid gap-1">
+                                <span className="text-sm font-medium text-ink">
+                                    Highlight on the website
+                                </span>
+                                <span className="text-sm text-muted-stone">
+                                    Shows a floating “New” button with this post
+                                    on the website, to draw visitors’ attention.
+                                    Only one post is highlighted at a time, so
+                                    this replaces the previous one.
+                                </span>
+                            </span>
+                        </label>
+                        <InputError message={errors.is_highlighted} />
 
                         <div>
                             <Button

@@ -29,7 +29,10 @@ class PostController extends Controller
                 'url' => LocalizedPage::url('posts.show', $locale, ['post' => $post->slug]),
             ]);
 
-        return LocalizedPage::render('posts/index', 'posts.index', [], [
+        // Each page of the list is its own canonical address.
+        $pageParameters = $posts->currentPage() > 1 ? ['page' => $posts->currentPage()] : [];
+
+        return LocalizedPage::render('posts/index', 'posts.index', $pageParameters, [
             'posts' => $posts,
         ], [
             'title' => __('site.posts.meta_title'),
@@ -53,13 +56,15 @@ class PostController extends Controller
                 'dateTime' => $post->created_at->toAtomString(),
             ],
         ], [
-            'title' => $post->title.' — Saint Matthew Merchant LLC',
+            'title' => $post->titleFor($locale).' — Saint Matthew Merchant LLC',
             'description' => $post->excerptFor($locale),
             'image' => $post->thumbnail_url,
             'type' => 'article',
             'schema' => [
                 '@type' => 'BlogPosting',
                 'headline' => $post->titleFor($locale),
+                'inLanguage' => $locale,
+                'author' => ['@type' => 'Organization', 'name' => 'Saint Matthew Merchant LLC'],
                 'description' => $post->excerptFor($locale),
                 'image' => $post->thumbnail_url,
                 'datePublished' => $post->created_at->toAtomString(),

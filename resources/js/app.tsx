@@ -18,6 +18,7 @@ void createInertiaApp({
         switch (true) {
             // Public website pages render their own SiteLayout.
             case name === 'home':
+            case name === 'privacy':
             case name.startsWith('posts/'):
                 return null;
             case name.startsWith('auth/'):

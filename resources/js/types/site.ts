@@ -61,7 +61,9 @@ export type SiteContent = {
         form: {
             name: string;
             email: string;
+            phone: string;
             message: string;
+            consent: string;
             submit: string;
             sending: string;
             success: string;
@@ -79,6 +81,11 @@ export type SiteContent = {
         previous: string;
         next: string;
         pagination: string;
+        view: {
+            label: string;
+            cards: string;
+            list: string;
+        };
     };
     whatsapp: {
         bubble: string;
@@ -86,11 +93,38 @@ export type SiteContent = {
         dismiss: string;
         message: string;
     };
+    announcement: {
+        badge: string;
+        dismiss: string;
+    };
+    cookie_consent: {
+        message: string;
+        accept: string;
+        privacy_link: string;
+    };
+    privacy: {
+        meta_title: string;
+        meta_description: string;
+        eyebrow: string;
+        title: string;
+        updated: string;
+        intro: string;
+        sections: { title: string; paragraphs: string[] }[];
+    };
     footer: {
         vat: string;
         established: string;
         rights: string;
+        privacy: string;
     };
+};
+
+/** The post the admin highlighted, in the visitor's language. */
+export type SiteAnnouncement = {
+    id: number;
+    title: string;
+    thumbnailUrl: string;
+    url: string;
 };
 
 export type SiteContact = {
@@ -108,11 +142,13 @@ export type Site = {
     languageNames: Record<SiteLocale, string>;
     homeUrl: string;
     postsUrl: string;
+    privacyUrl: string;
     content: SiteContent;
     contact: SiteContact;
     vatNumber: string | null;
     /** Social profile links from .env; null until a link is configured. */
     social: Record<'facebook' | 'instagram', string | null>;
+    announcement: SiteAnnouncement | null;
 };
 
 export type SiteNavItem = {

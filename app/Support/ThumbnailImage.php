@@ -9,11 +9,17 @@ use Illuminate\Support\Str;
 use RuntimeException;
 
 /**
- * Turns an uploaded image into a WebP file that is at most 1200px wide, and stores it.
+ * Turns an uploaded image into a WebP file cropped to a 4:3 landscape ratio, at most
+ * 1200px wide, and stores it. Every thumbnail ends up the same shape, so post cards
+ * line up evenly regardless of what the admin uploaded.
  */
 class ThumbnailImage
 {
     public const MAX_WIDTH = 1200;
+
+    public const ASPECT_WIDTH = 4;
+
+    public const ASPECT_HEIGHT = 3;
 
     public const QUALITY = 90;
 
@@ -26,6 +32,7 @@ class ThumbnailImage
             ?: throw new RuntimeException('The uploaded file is not a readable image.');
 
         $image = self::applyExifOrientation($image, $file);
+        $image = self::cropToAspectRatio($image);
         $image = self::scaleDown($image);
 
         imagepalettetotruecolor($image);
@@ -56,6 +63,43 @@ class ThumbnailImage
         $angle = [3 => 180, 6 => -90, 8 => 90][$orientation] ?? 0;
 
         return $angle === 0 ? $image : (imagerotate($image, $angle, 0) ?: $image);
+    }
+
+    /**
+     * Crop the image to the 4:3 ratio, centered, trimming only the longer dimension.
+     */
+    private static function cropToAspectRatio(GdImage $image): GdImage
+    {
+        $width = imagesx($image);
+        $height = imagesy($image);
+        $targetRatio = self::ASPECT_WIDTH / self::ASPECT_HEIGHT;
+        $currentRatio = $width / $height;
+
+        if (abs($currentRatio - $targetRatio) < 0.001) {
+            return $image;
+        }
+
+        if ($currentRatio > $targetRatio) {
+            $cropWidth = (int) round($height * $targetRatio);
+
+            $cropped = imagecrop($image, [
+                'x' => (int) round(($width - $cropWidth) / 2),
+                'y' => 0,
+                'width' => $cropWidth,
+                'height' => $height,
+            ]);
+        } else {
+            $cropHeight = (int) round($width / $targetRatio);
+
+            $cropped = imagecrop($image, [
+                'x' => 0,
+                'y' => (int) round(($height - $cropHeight) / 2),
+                'width' => $width,
+                'height' => $cropHeight,
+            ]);
+        }
+
+        return $cropped ?: $image;
     }
 
     private static function scaleDown(GdImage $image): GdImage

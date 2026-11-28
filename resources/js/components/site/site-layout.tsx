@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react';
+import AnnouncementButton from '@/components/site/announcement-button';
+import CookieConsent from '@/components/site/cookie-consent';
 import SiteHeader from '@/components/site/site-header';
 import SocialLinks from '@/components/site/social-links';
 import WhatsAppButton from '@/components/site/whatsapp-button';
+import { useCookieConsent } from '@/hooks/use-cookie-consent';
 import type { Site, SiteNavItem } from '@/types/site';
 
 export const siteContainer =
@@ -21,7 +24,8 @@ export default function SiteLayout({
     activeKey,
     children,
 }: Props) {
-    const { content } = site;
+    const { content, announcement } = site;
+    const { isAcknowledged, acknowledge } = useCookieConsent();
     const sectionHref = (id: string) =>
         isHome ? `#${id}` : `${site.homeUrl}#${id}`;
 
@@ -48,7 +52,7 @@ export default function SiteLayout({
     return (
         <div
             id="top"
-            className="flex min-h-screen flex-col bg-ivory font-body text-ink antialiased"
+            className="group/site flex min-h-screen flex-col bg-ivory font-body text-ink antialiased"
         >
             <a
                 href="#main"
@@ -68,10 +72,30 @@ export default function SiteLayout({
                 {children}
             </main>
 
-            {site.contact.whatsappUrl && (
+            {site.contact.whatsappUrl && isAcknowledged && (
                 <WhatsAppButton
                     url={site.contact.whatsappUrl}
                     labels={content.whatsapp}
+                />
+            )}
+
+            {/* Not shown on the highlighted post's own page. */}
+            {announcement &&
+                announcement.url !== site.alternates[site.locale] &&
+                isAcknowledged && (
+                    <AnnouncementButton
+                        key={announcement.id}
+                        announcement={announcement}
+                        labels={content.announcement}
+                        readMoreLabel={content.posts.read_more}
+                    />
+                )}
+
+            {!isAcknowledged && (
+                <CookieConsent
+                    labels={content.cookie_consent}
+                    privacyUrl={site.privacyUrl}
+                    onAccept={acknowledge}
                 />
             )}
 
@@ -122,6 +146,21 @@ export default function SiteLayout({
                             </li>
                         </ul>
                     </nav>
+                </div>
+
+                <div
+                    className={`${siteContainer} mt-10 flex flex-col gap-3 border-t border-ivory/10 pt-6 text-sm text-ivory/60 sm:flex-row sm:items-center sm:justify-between`}
+                >
+                    <p>
+                        © {new Date().getFullYear()} Saint Matthew Merchant LLC.{' '}
+                        {content.footer.rights}
+                    </p>
+                    <a
+                        href={site.privacyUrl}
+                        className="transition-colors hover:text-bronze"
+                    >
+                        {content.footer.privacy}
+                    </a>
                 </div>
             </footer>
         </div>

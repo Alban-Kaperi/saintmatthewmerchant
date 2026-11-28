@@ -170,7 +170,7 @@ export default function Home({ site }: Props) {
                     className="scroll-mt-18 py-20 sm:py-28 lg:scroll-mt-24 lg:py-28"
                 >
                     <div
-                        className={`${container} grid items-center gap-12 lg:grid-cols-[560px_1fr] lg:gap-20`}
+                        className={`${container} grid items-center gap-12 lg:grid-cols-2 xl:grid-cols-[560px_1fr] xl:gap-20`}
                     >
                         <picture>
                             <source
@@ -284,6 +284,8 @@ export default function Home({ site }: Props) {
                         <ContactForm
                             labels={content.clients.form}
                             locale={site.locale}
+                            privacyUrl={site.privacyUrl}
+                            privacyLabel={content.footer.privacy}
                         />
                     </div>
                 </section>

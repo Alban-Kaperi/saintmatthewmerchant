@@ -12,6 +12,7 @@ type Props = {
             title: string;
             thumbnailUrl: string;
             createdAt: string;
+            isHighlighted: boolean;
             publicUrl: string;
         }[];
         prev_page_url: string | null;
@@ -67,6 +68,11 @@ export default function AdminPostsIndex({ posts }: Props) {
                                 <p className="mt-1 text-sm text-muted-stone">
                                     Published {post.createdAt}
                                 </p>
+                                {post.isHighlighted && (
+                                    <p className="mt-2 w-fit border border-bronze px-2 py-0.5 text-xs font-medium tracking-wide text-bronze-deep uppercase">
+                                        Highlighted
+                                    </p>
+                                )}
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 <Button variant="ghost" size="sm" asChild>
