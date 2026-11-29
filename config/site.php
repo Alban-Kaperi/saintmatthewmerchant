@@ -54,4 +54,21 @@ return [
         'instagram' => env('SOCIAL_INSTAGRAM_URL'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Admin User
+    |--------------------------------------------------------------------------
+    |
+    | Read only by AdminUserSeeder, which creates the admin login (or resets
+    | its password). The website has no public sign-up, so every user is an
+    | admin. Remove ADMIN_PASSWORD from .env once you can sign in.
+    |
+    */
+
+    'admin' => [
+        'name' => env('ADMIN_NAME', env('APP_NAME', 'Admin')),
+        'email' => env('ADMIN_EMAIL'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
+
 ];
