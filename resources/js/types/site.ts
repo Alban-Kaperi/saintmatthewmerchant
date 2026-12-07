@@ -112,8 +112,6 @@ export type SiteContent = {
         sections: { title: string; paragraphs: string[] }[];
     };
     footer: {
-        vat: string;
-        established: string;
         rights: string;
         privacy: string;
     };

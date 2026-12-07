@@ -41,7 +41,7 @@ return [
         'eyebrow' => 'Rreth nesh',
         'title' => 'Një ndërmarrje e vogël me një qëllim të qartë.',
         'paragraphs' => [
-            'Saint Matthew Merchant LLC u themelua në vitin 2016 sipas ligjeve të Republikës së Kosovës dhe filloi punën në vitin 2017. Objektivi ynë i parë është të këshillojmë klientët jo vetëm në planifikimin e aktivitetit të tyre, por edhe në përdorimin e mënyrave të reja të pagesës, duke u kursyer kohë dhe duke u dhënë lirinë t’i kryejnë pagesat kurdo dhe kudo që të jenë.',
+            'Saint Matthew Merchant LLC u themelua në vitin 2016 dhe filloi punën në vitin 2017. Objektivi ynë i parë është të këshillojmë klientët jo vetëm në planifikimin e aktivitetit të tyre, por edhe në përdorimin e mënyrave të reja të pagesës, duke u kursyer kohë dhe duke u dhënë lirinë t’i kryejnë pagesat kurdo dhe kudo që të jenë.',
             'Duke qenë një ndërmarrje e vogël, ne përpiqemi të vëmë në përdorim kapitalet e bllokuara të institucioneve më të mëdha financiare, me qëllim financimin e bizneseve të vogla, ndërmarrjeve të të rinjve dhe aktiviteteve ekonomike të grave, përmes një sistemi modern pagesash.',
         ],
         'milestones' => [
@@ -181,8 +181,6 @@ return [
     ],
 
     'footer' => [
-        'vat' => 'Kodi TVSH',
-        'established' => 'Themeluar sipas ligjeve të Republikës së Kosovës',
         'rights' => 'Të gjitha të drejtat e rezervuara.',
         'privacy' => 'Politika e privatësisë',
     ],

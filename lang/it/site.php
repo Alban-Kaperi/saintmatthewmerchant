@@ -41,7 +41,7 @@ return [
         'eyebrow' => 'Su di noi',
         'title' => 'Una piccola organizzazione con uno scopo chiaro.',
         'paragraphs' => [
-            'Saint Matthew Merchant LLC è stata costituita nel 2016 secondo le leggi della Repubblica del Kosovo e ha iniziato a operare nel 2017. Il nostro primo obiettivo è affiancare i clienti non solo nella pianificazione delle loro attività, ma anche nell’uso delle nuove modalità di pagamento, facendo loro risparmiare tempo e dando loro la libertà di pagare sempre e ovunque si trovino.',
+            'Saint Matthew Merchant LLC è stata costituita nel 2016 e ha iniziato a operare nel 2017. Il nostro primo obiettivo è affiancare i clienti non solo nella pianificazione delle loro attività, ma anche nell’uso delle nuove modalità di pagamento, facendo loro risparmiare tempo e dando loro la libertà di pagare sempre e ovunque si trovino.',
             'Essendo una piccola organizzazione, ci impegniamo a mettere a frutto i capitali bloccati di istituzioni finanziarie più grandi, per finanziare piccole imprese, imprese giovanili e attività economiche femminili, attraverso un moderno sistema di pagamenti.',
         ],
         'milestones' => [
@@ -181,8 +181,6 @@ return [
     ],
 
     'footer' => [
-        'vat' => 'Partita IVA',
-        'established' => 'Costituita secondo le leggi della Repubblica del Kosovo',
         'rights' => 'Tutti i diritti riservati.',
         'privacy' => 'Informativa sulla privacy',
     ],

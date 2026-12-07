@@ -115,12 +115,7 @@ export default function SiteLayout({
                         <SocialLinks social={site.social} tone="dark" />
                     </div>
                     <div className="flex flex-col gap-1 text-[0.95rem] leading-relaxed">
-                        <p>
-                            Saint Matthew Merchant LLC
-                            {site.vatNumber &&
-                                ` · ${content.footer.vat} ${site.vatNumber}`}
-                        </p>
-                        <p>{content.footer.established}</p>
+                        <p>Saint Matthew Merchant LLC</p>
                     </div>
                     <nav aria-label="Footer">
                         <ul className="flex flex-wrap gap-x-7 gap-y-3 text-[0.95rem]">
